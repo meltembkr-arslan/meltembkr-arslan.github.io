@@ -1,5 +1,9 @@
 # Web pages for Meltem's games
 
+## Leaflore – Plant Care
+- Support: https://meltembkr-arslan.github.io/leaflore/support.html
+- Privacy Policy: https://meltembkr-arslan.github.io/leaflore/privacy.html
+
 ## Brooklyn Wrench
 - Privacy Policy: https://meltembkr-arslan.github.io/brooklyn-wrench/privacy.html
 
