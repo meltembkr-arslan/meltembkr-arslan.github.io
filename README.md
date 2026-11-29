@@ -95,3 +95,7 @@
 - Terms of Use: https://meltembkr-arslan.github.io/mellow-putt/terms.html
 - Support: https://meltembkr-arslan.github.io/mellow-putt/support.html
 - Play in browser: https://meltembkr-arslan.github.io/mellow-putt/play/
+
+## Glimpsia
+- Support: https://meltembkr-arslan.github.io/glimpsia/support.html
+- Privacy Policy: https://meltembkr-arslan.github.io/glimpsia/privacy.html
