@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4a37"/><stop offset="1" stop-color="#102019"/></linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd5a2"/><stop offset="1" stop-color="#b48f52"/></linearGradient>
+    <radialGradient id="ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf7"/><stop offset=".65" stop-color="#ece7da"/><stop offset="1" stop-color="#b9b3a3"/></radialGradient>
+    <clipPath id="r"><rect width="512" height="512"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <g opacity=".07" fill="#fff"><path d="M-40 420 L420 -40 L470 -40 L10 420Z"/><path d="M60 520 L520 60 L570 60 L110 520Z"/><path d="M160 620 L620 160 L670 160 L210 620Z"/></g>
+    <ellipse cx="300" cy="352" rx="44" ry="15" fill="#0a140f"/>
+    <ellipse cx="300" cy="349" rx="44" ry="13" fill="none" stroke="#f3eee2" stroke-opacity=".25" stroke-width="3"/>
+    <rect x="296" y="118" width="7" height="236" rx="3.5" fill="url(#brass)"/>
+    <path d="M303 124 C334 132 352 124 380 138 C352 152 334 146 303 160Z" fill="url(#brass)"/>
+    <ellipse cx="186" cy="404" rx="34" ry="9" fill="#000" opacity=".35"/>
+    <circle cx="180" cy="378" r="30" fill="url(#ball)"/>
+  </g>
+</svg>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1d3b2f">
+<title>Mellow Putt</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- Splash: shown until the audio engine can start (first tap on the web; auto on app/Steam builds) -->
+<section id="splash" class="screen active">
+  <div class="logo-wrap">
+    <img src="assets/icon.svg" class="logo-img" alt="">
+    <h1 class="logo">Mellow<span>Putt</span></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+  </div>
+  <button class="btn primary pulse" id="btn-start" data-i18n="tapToStart"></button>
+</section>
+
+<!-- Main menu -->
+<section id="menu" class="screen">
+  <div class="top-right-tools">
+    <button class="icon-btn lang-btn" data-action="lang" aria-label="Language"><span class="lang-label">EN</span></button>
+    <button class="icon-btn sfx-btn" data-action="sfx" aria-label="Sound effects"></button>
+    <button class="icon-btn music-btn" data-action="music" aria-label="Music"></button>
+  </div>
+  <div class="logo-wrap">
+    <img src="assets/icon.svg" class="logo-img" alt="">
+    <h1 class="logo">Mellow<span>Putt</span></h1>
+    <p class="tagline" data-i18n="tagline"></p>
+  </div>
+  <div class="menu-buttons">
+    <button class="btn primary" id="btn-play"><span data-i18n="play"></span><small id="play-sub"></small></button>
+    <button class="btn" id="btn-levels" data-i18n="levels"></button>
+    <button class="btn" id="btn-settings" data-i18n="settings"></button>
+  </div>
+  <div class="trial-chip" id="trial-chip"></div>
+  <div class="menu-foot"><span id="star-total"></span></div>
+</section>
+
+<!-- In-game HUD (always shows music toggle + language toggle) -->
+<section id="hud" class="hud">
+  <div class="hud-row">
+    <button class="icon-btn" data-action="pause" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <button class="level-chip" id="level-chip" aria-label="All levels">
+      <span class="lc-world" id="lc-world"></span>
+      <span class="lc-hole" id="lc-hole"></span>
+    </button>
+    <div class="hud-tools">
+      <button class="icon-btn lang-btn" data-action="lang" aria-label="Language"><span class="lang-label">EN</span></button>
+      <button class="icon-btn sfx-btn" data-action="sfx" aria-label="Sound effects"></button>
+      <button class="icon-btn music-btn" data-action="music" aria-label="Music"></button>
+    </div>
+  </div>
+  <div class="hud-row small">
+    <div class="stat"><span data-i18n="strokes"></span> <b id="hud-strokes">0</b></div>
+    <div class="stat"><span data-i18n="par"></span> <b id="hud-par">3</b></div>
+    <button class="icon-btn small-btn" data-action="restart" aria-label="Restart">
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </button>
+  </div>
+  <button class="skip-chip" id="skip-chip"><span data-i18n="skipHole"></span></button>
+  <div class="toast" id="toast"></div>
+</section>
+
+<!-- Level / world map overlay: shows every world and hole, locked ones too -->
+<section id="levelmap" class="overlay">
+  <div class="panel wide">
+    <div class="panel-head">
+      <h2 data-i18n="allLevels"></h2>
+      <button class="icon-btn close" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="world-list" id="world-list"></div>
+  </div>
+</section>
+
+<!-- Pause -->
+<section id="pause" class="overlay">
+  <div class="panel">
+    <h2 data-i18n="paused"></h2>
+    <button class="btn primary" data-close data-i18n="resume"></button>
+    <button class="btn" data-action="restart" data-i18n="restart"></button>
+    <button class="btn" id="btn-skip"><span data-i18n="skipHole"></span><small data-i18n="skipSub"></small></button>
+    <button class="btn" id="btn-pause-levels" data-i18n="levels"></button>
+    <button class="btn" id="btn-pause-settings" data-i18n="settings"></button>
+    <button class="btn ghost" id="btn-quit" data-i18n="mainMenu"></button>
+  </div>
+</section>
+
+<!-- Settings -->
+<section id="settings" class="overlay">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 data-i18n="settings"></h2>
+      <button class="icon-btn close" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="setting-row"><span data-i18n="language"></span>
+      <div class="seg" id="seg-lang"><button data-lang="en">English</button><button data-lang="tr">Türkçe</button></div></div>
+    <div class="setting-row"><span data-i18n="music"></span>
+      <input type="range" id="vol-music" min="0" max="100"></div>
+    <div class="setting-row"><span data-i18n="sfx"></span>
+      <input type="range" id="vol-sfx" min="0" max="100"></div>
+    <div class="setting-row"><span data-i18n="vibration"></span>
+      <label class="switch"><input type="checkbox" id="chk-haptic"><i></i></label></div>
+    <div class="setting-links">
+      <a href="#" data-link="privacy" data-i18n="privacy"></a> ·
+      <a href="#" data-link="terms" data-i18n="terms"></a> ·
+      <a href="#" data-link="support" data-i18n="support"></a>
+    </div>
+    <button class="btn ghost" id="btn-restore" data-i18n="restore"></button>
+    <button class="btn ghost" id="btn-adprivacy" data-i18n="adPrivacy" style="display:none"></button>
+    <p class="version" id="version"></p>
+  </div>
+</section>
+
+<!-- Hole complete -->
+<section id="complete" class="overlay">
+  <div class="panel center">
+    <p class="kicker" id="cmp-kicker"></p>
+    <h2 id="cmp-title"></h2>
+    <div class="stars" id="cmp-stars"><i></i><i></i><i></i></div>
+    <p class="cmp-detail" id="cmp-detail"></p>
+    <button class="btn primary" id="btn-next" data-i18n="nextHole"></button>
+    <div class="row2">
+      <button class="btn" data-action="restart" data-i18n="retry"></button>
+      <button class="btn" id="btn-cmp-levels" data-i18n="levels"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Paywall (after the 3 day trial) -->
+<section id="paywall" class="overlay">
+  <div class="panel center">
+    <img src="assets/icon.svg" class="pay-icon" alt="">
+    <h2 data-i18n="trialOverTitle"></h2>
+    <p data-i18n="trialOverBody"></p>
+    <ul class="perks">
+      <li data-i18n="perk1"></li><li data-i18n="perk2"></li><li data-i18n="perk3"></li>
+    </ul>
+    <button class="btn primary" id="btn-buy"><span data-i18n="unlock"></span> <b id="price"></b></button>
+    <button class="btn ghost" id="btn-restore2" data-i18n="restore"></button>
+    <button class="btn ghost" data-close data-i18n="notNow"></button>
+  </div>
+</section>
+
+ <!-- iOS only: start the free 3-day trial (free "3-Day Trial" in-app item, as Apple requires) -->
+<section id="trialstart" class="overlay">
+  <div class="panel center">
+    <img src="assets/icon.svg" class="pay-icon" alt="">
+    <h2 data-i18n="trialStartTitle"></h2>
+    <p data-i18n="trialStartBody"></p>
+    <button class="btn primary" id="btn-trial" data-i18n="trialStartBtn"></button>
+    <button class="btn" id="btn-buy2"><span data-i18n="unlock"></span> <b id="price2"></b></button>
+    <button class="btn ghost" id="btn-restore3" data-i18n="restore"></button>
+    <button class="btn ghost" data-close data-i18n="notNow"></button>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
