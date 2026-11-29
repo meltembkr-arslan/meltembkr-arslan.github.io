@@ -99,3 +99,6 @@
 ## Glimpsia
 - Support: https://meltembkr-arslan.github.io/glimpsia/support.html
 - Privacy Policy: https://meltembkr-arslan.github.io/glimpsia/privacy.html
+## Beep & Bullion
+- Support: https://meltembkr-arslan.github.io/beep-and-bullion/support.html
+- Privacy Policy: https://meltembkr-arslan.github.io/beep-and-bullion/privacy.html
